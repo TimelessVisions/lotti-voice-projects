@@ -20,7 +20,7 @@ These handoffs use the assistant account already available on the phone. On a co
 
 ## Review a project with any of the four assistants
 
-Projects is enabled on fresh installs of this fork. If you are using an earlier installation, turn on **Projects** under **Settings → Advanced Settings → Config Flags**.
+Projects is enabled on fresh installs of this fork. If you are using an earlier installation, turn on **Settings → Sections → Projects**.
 
 Open **Projects → your project → ⋯ → Project assistant exchange**. Copy or share the project context. The assistant receives the title, description and visible linked tasks, with a revision and example reply. Ask for the desired change, copy its JSON reply, then choose **Paste assistant reply**. Review the old and proposed values and tap **Apply** or **Reject**. A fresh export is needed if the project or visible tasks have changed.
 
