@@ -173,7 +173,7 @@ Future<void> initConfigFlags(
     const ConfigFlag(
       name: enableProjectsFlag,
       description: 'Enable Projects?',
-      status: false,
+      status: true,
     ),
   );
 

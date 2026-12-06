@@ -40,16 +40,16 @@ void main() {
         when(() => launcher.launchUrl(any(), any()))
             .thenAnswer((_) async => true);
         final clipboard = <String>[];
-        final messenger = tester.binding.defaultBinaryMessenger;
-        messenger.setMockMethodCallHandler(SystemChannels.platform, (
-          call,
-        ) async {
-          if (call.method == 'Clipboard.setData') {
-            final data = call.arguments as Map<Object?, Object?>;
-            clipboard.add(data['text']! as String);
-          }
-          return null;
-        });
+        final messenger = tester.binding.defaultBinaryMessenger
+          ..setMockMethodCallHandler(SystemChannels.platform, (
+            call,
+          ) async {
+            if (call.method == 'Clipboard.setData') {
+              final data = call.arguments as Map<Object?, Object?>;
+              clipboard.add(data['text']! as String);
+            }
+            return null;
+          });
         addTearDown(
           () =>
               messenger.setMockMethodCallHandler(SystemChannels.platform, null),

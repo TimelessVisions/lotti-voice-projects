@@ -27,7 +27,7 @@ Map<String, Object?> projectSnapshot(ProjectEntry project, List<Task> tasks) {
 }
 
 class ProjectProposal {
-  const ProjectProposal._(
+  const new _(
     this.projectId,
     this.baseRevision,
     this.title,
@@ -36,7 +36,7 @@ class ProjectProposal {
     this.id,
   );
 
-  factory ProjectProposal.parse(
+  factory parse(
     Object? value,
     String projectId, {
     bool remote = false,

@@ -22,15 +22,15 @@ Future<void> openAndPaste(
 ) async {
   setTestSurfaceSize(tester, const Size(390, 844));
   final messenger =
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-    if (call.method == 'Clipboard.getData') {
-      return {
-        'text': jsonEncode(proposal),
-      };
-    }
-    return null;
-  });
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        ..setMockMethodCallHandler(SystemChannels.platform, (call) async {
+          if (call.method == 'Clipboard.getData') {
+            return {
+              'text': jsonEncode(proposal),
+            };
+          }
+          return null;
+        });
   addTearDown(
     () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
   );
@@ -103,7 +103,7 @@ void main() {
 }
 
 class _EditableProjectRepository extends MockProjectRepository {
-  _EditableProjectRepository(this.persisted);
+  new(this.persisted);
   ProjectEntry persisted;
   int writes = 0;
 
@@ -118,8 +118,9 @@ class _EditableProjectRepository extends MockProjectRepository {
     ProjectEntry project, {
     Future<bool> Function(ProjectEntry persisted)? matchesBaseline,
   }) async {
-    if (matchesBaseline == null || !await matchesBaseline(persisted))
+    if (matchesBaseline == null || !await matchesBaseline(persisted)) {
       return false;
+    }
     persisted = project;
     writes++;
     return true;

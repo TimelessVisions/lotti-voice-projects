@@ -15,7 +15,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ProjectExchangePage extends ConsumerStatefulWidget {
-  const ProjectExchangePage({required this.projectId, super.key});
+  const new({required this.projectId, super.key});
   final String projectId;
 
   @override

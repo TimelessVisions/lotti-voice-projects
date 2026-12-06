@@ -45,8 +45,9 @@ void main() {
             200,
           );
         }
-        if (request.method == 'PATCH')
+        if (request.method == 'PATCH') {
           expect(jsonDecode(request.body), {'status': 'applied'});
+        }
         return http.Response('', 204);
       });
       final relay = ProjectRelayClient(

@@ -95,7 +95,7 @@ void main() {
         enableDailyOsPageFlag: false,
         enableEventsFlag: false,
         enableSessionRatingsFlag: false,
-        enableProjectsFlag: false,
+        enableProjectsFlag: true,
         logSlowQueriesFlag: false,
         enableWhatsNewFlag: false,
         // Dark-launched until production testing concludes. The prepared

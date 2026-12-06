@@ -26,13 +26,13 @@ enum MemoAssistant {
   instinct('Instinct', 'https://app.instinct.com/'),
   share('', '');
 
-  const MemoAssistant(this.label, this.address);
+  new(this.label, this.address);
   final String label;
   final String address;
 }
 
 class MemoAssistantHandoff extends StatelessWidget {
-  const MemoAssistantHandoff({required this.transcript, super.key});
+  const new({required this.transcript, super.key});
 
   final String transcript;
 

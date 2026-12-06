@@ -59,8 +59,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
         final copied = await Clipboard.getData(Clipboard.kTextPlain);
         if (copied?.text?.startsWith('{') ?? false) {
-          snapshot =
-              jsonDecode(copied!.text!)['project'] as Map<String, dynamic>?;
+          final payload = jsonDecode(copied!.text!) as Map<String, dynamic>;
+          snapshot = payload['project'] as Map<String, dynamic>?;
         }
       }
       expect(snapshot?['id'], id);
