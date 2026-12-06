@@ -15,7 +15,7 @@ void main() {
     expect(projectSnapshot(p, [a])['revision'], isNot(snapshot['revision']));
     final context =
         jsonDecode(assistantProjectContext(snapshot)) as Map<String, dynamic>;
-    final reply = ProjectProposal.parse(context['replyExample'], p.id);
+    final reply = ProjectProposal.parse(context['replyExample'], p.meta.id);
     expect(reply.baseRevision, snapshot['revision']);
     expect(reply.title, p.data.title);
   });

@@ -1,5 +1,18 @@
 # Lotti
 
+## iPhone voice projects
+
+This fork adds multi-file M4A import, single-memo handoff to ChatGPT, Claude,
+Meta Muse and Instinct, and a project review screen. Share a project, ask an
+assistant to revise its title or description, and approve the proposed change
+on your phone. An optional self-hosted MCP connector handles project access
+for compatible assistants. Lotti also supports your own model endpoint.
+
+**Using Windows and an iPhone?** Download the IPA artifact from a successful
+personal build and sign it locally using the installation guide.
+[iPhone build runs](https://github.com/TimelessVisions/lotti-voice-projects/actions/workflows/iphone-personal-build.yml)
+· [Install and connect assistants](services/project-relay/README.md)
+
 [![Flathub installs](https://img.shields.io/flathub/downloads/com.matthiasn.lotti?style=flat&label=Flathub%20installs)](https://flathub.org/en/apps/com.matthiasn.lotti) [![GitHub Releases downloads](https://img.shields.io/github/downloads/matthiasn/lotti/total?label=GitHub%20Releases%20downloads)](https://github.com/matthiasn/lotti/releases) [![codecov](https://codecov.io/gh/matthiasn/lotti/graph/badge.svg?token=VB6FWvA1yW)](https://codecov.io/gh/matthiasn/lotti) [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 **Tasks, time, journal and the people in your life — kept on your own devices,
