@@ -515,6 +515,45 @@ void main() {
 
     const sharedName = '2025-10-20_16-49-32-203.m4a';
 
+    test('one batch preserves both source memos and writes two project-linked copies', () async {
+      final first = await sourceNamed(
+        sourceDir: 'one',
+        name: sharedName,
+        content: 'first audio',
+      );
+      final second = await sourceNamed(
+        sourceDir: 'two',
+        name: sharedName,
+        content: 'second audio',
+      );
+      final count = await importAudio(
+        [first, second],
+        linkedId: 'project-1',
+        categoryId: 'category-1',
+      );
+
+      expect(count, 2);
+      final entries = verify(
+        () => mockPersistenceLogic.createDbEntity(
+          captureAny(that: isA<JournalAudio>()),
+          linkedId: 'project-1',
+          shouldAddGeolocation: any(named: 'shouldAddGeolocation'),
+          enqueueSync: any(named: 'enqueueSync'),
+        ),
+      ).captured.cast<JournalAudio>();
+      expect(entries, hasLength(2));
+      expect(
+        entries.map((entry) => entry.data.audioFile).toSet(),
+        hasLength(2),
+      );
+      expect(entries.map((entry) => storedFileFor(entry).readAsStringSync()), [
+        'first audio',
+        'second audio',
+      ]);
+      expect(File(first.path).readAsStringSync(), 'first audio');
+      expect(File(second.path).readAsStringSync(), 'second audio');
+    });
+
     test('a second source with the same timestamp gets its own file', () async {
       await importAudio([
         await sourceNamed(

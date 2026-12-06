@@ -61,6 +61,12 @@ class AppLocalizationsDa extends AppLocalizations {
   String get addActionImportImageHint => 'Åbner dit galleri eller filvælgeren.';
 
   @override
+  String get addActionImportVoiceMemos => 'Importér stemmememoer';
+
+  @override
+  String get addActionImportVoiceMemosHint => 'Vælg M4A-optagelser i Arkiver.';
+
+  @override
   String get addActionStartTimer => 'Start en timer';
 
   @override
@@ -11867,6 +11873,17 @@ class AppLocalizationsDa extends AppLocalizations {
   String get mediaShowInFinderAction => 'Vis i Finder';
 
   @override
+  String get memoAssistantAction => 'Del memo med en assistent';
+
+  @override
+  String get memoAssistantInstructions =>
+      'Vælg en assistent for at kopiere teksten og åbne chatten. Indsæt den, når du er klar. Brug Del til Beskeder eller en genvej.';
+
+  @override
+  String get memoAssistantLaunchFailed =>
+      'Teksten er kopieret. Åbn assistenten, og indsæt den.';
+
+  @override
   String get modalityAudioDescription => 'Lydbehandlingsmuligheder';
 
   @override
@@ -13319,6 +13336,44 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get projectTimelineTitle => 'Tidslinje';
+
+  @override
+  String get projectExchange => 'Projektudveksling med assistenter';
+
+  @override
+  String get projectExchangePaste => 'Indsæt assistentens svar';
+
+  @override
+  String get projectExchangeUrl => 'Relay-URL';
+
+  @override
+  String get projectExchangeToken => 'Ejertoken';
+
+  @override
+  String get projectExchangePublish => 'Udgiv projekt';
+
+  @override
+  String get projectExchangeFetch => 'Hent forslag';
+
+  @override
+  String get projectExchangeStale =>
+      'Projektet er ændret. Del en aktuel kopi, og bed om et nyt forslag.';
+
+  @override
+  String get projectExchangeEmpty => 'Ingen afventende forslag';
+
+  @override
+  String get projectExchangeUpdated => 'Projekt opdateret';
+
+  @override
+  String get projectExchangePublished => 'Projekt udgivet';
+
+  @override
+  String get projectExchangeInvalid => 'Ugyldigt projektsvar';
+
+  @override
+  String get projectExchangeFailed =>
+      'Kontrollér relayadresse, token og forbindelse.';
 
   @override
   String get projectTitleLabel => 'Projekttitel';
@@ -18956,6 +19011,14 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get viewMenuZoomReset => 'Faktisk størrelse';
+
+  @override
+  String get voiceMemoImportFailed => 'Optagelserne kunne ikke importeres.';
+
+  @override
+  String voiceMemoImportResult(int imported, int total) {
+    return 'Importerede $imported af $total optagelser.';
+  }
 
   @override
   String get whatsNewBadgeNew => 'NYT';

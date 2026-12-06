@@ -61,6 +61,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get addActionImportImageHint => 'Otevře galerii nebo výběr souborů.';
 
   @override
+  String get addActionImportVoiceMemos => 'Importovat hlasové poznámky';
+
+  @override
+  String get addActionImportVoiceMemosHint =>
+      'Vyber nahrávky M4A v aplikaci Soubory.';
+
+  @override
   String get addActionStartTimer => 'Spustit časovač';
 
   @override
@@ -12030,6 +12037,17 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mediaShowInFinderAction => 'Zobrazit ve Finderu';
 
   @override
+  String get memoAssistantAction => 'Sdílet poznámku s asistentem';
+
+  @override
+  String get memoAssistantInstructions =>
+      'Vyberte asistenta. Přepis se zkopíruje a otevře se chat, do kterého jej můžete vložit. Pro Zprávy nebo Zkratky použijte Sdílet.';
+
+  @override
+  String get memoAssistantLaunchFailed =>
+      'Přepis byl zkopírován. Otevřete asistenta a vložte jej.';
+
+  @override
   String get modalityAudioDescription => 'Schopnosti zpracování zvuku';
 
   @override
@@ -13510,6 +13528,44 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get projectTimelineTitle => 'Časová osa';
+
+  @override
+  String get projectExchange => 'Sdílení projektu s asistenty';
+
+  @override
+  String get projectExchangePaste => 'Vložit odpověď asistenta';
+
+  @override
+  String get projectExchangeUrl => 'Adresa předávacího serveru';
+
+  @override
+  String get projectExchangeToken => 'Token vlastníka';
+
+  @override
+  String get projectExchangePublish => 'Zveřejnit projekt';
+
+  @override
+  String get projectExchangeFetch => 'Načíst návrhy';
+
+  @override
+  String get projectExchangeStale =>
+      'Projekt se změnil. Sdílejte aktuální kopii a požádejte o nový návrh.';
+
+  @override
+  String get projectExchangeEmpty => 'Žádné čekající návrhy';
+
+  @override
+  String get projectExchangeUpdated => 'Projekt aktualizován';
+
+  @override
+  String get projectExchangePublished => 'Projekt zveřejněn';
+
+  @override
+  String get projectExchangeInvalid => 'Neplatná odpověď k projektu';
+
+  @override
+  String get projectExchangeFailed =>
+      'Zkontrolujte adresu serveru, token a připojení.';
 
   @override
   String get projectTitleLabel => 'Název projektu';
@@ -19201,6 +19257,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get viewMenuZoomReset => 'Skutečná velikost';
+
+  @override
+  String get voiceMemoImportFailed => 'Nahrávky se nepodařilo importovat.';
+
+  @override
+  String voiceMemoImportResult(int imported, int total) {
+    return 'Počet importovaných nahrávek: $imported z $total.';
+  }
 
   @override
   String get whatsNewBadgeNew => 'NOVÉ';

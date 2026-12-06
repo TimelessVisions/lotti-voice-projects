@@ -20,6 +20,7 @@ import 'package:lotti/features/projects/service/project_lifecycle_service.dart';
 import 'package:lotti/features/projects/state/project_detail_controller.dart';
 import 'package:lotti/features/projects/state/project_detail_record_provider.dart';
 import 'package:lotti/features/projects/state/project_task_list_options_controller.dart';
+import 'package:lotti/features/projects/ui/pages/project_exchange_page.dart';
 import 'package:lotti/features/projects/ui/widgets/project_action_bar.dart';
 import 'package:lotti/features/projects/ui/widgets/project_mobile_detail_content.dart';
 import 'package:lotti/features/projects/ui/widgets/project_recommendations_panel.dart';
@@ -164,6 +165,11 @@ class ProjectDetailsPage extends ConsumerWidget {
                   _pickTargetDate(context, ref, record.project),
               onStatusTap: () => _pickStatus(context, ref, record.project),
               onEdit: () => beamToNamed('/projects/$projectId/edit'),
+              onExchange: () => Navigator.of(context).push<void>(
+                MaterialPageRoute<void>(
+                  builder: (_) => ProjectExchangePage(projectId: projectId),
+                ),
+              ),
               onArchive: record.project.data.status is ProjectArchived
                   ? null
                   : () => _archiveProject(context, ref),

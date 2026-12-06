@@ -15,6 +15,8 @@
   "addActionCreateTaskHint": "Creates a new task and opens it.",
   "addActionImportImage": "Import an image",
   "addActionImportImageHint": "Opens your gallery or file picker.",
+  "addActionImportVoiceMemos": "Import voice memos",
+  "addActionImportVoiceMemosHint": "Choose M4A recordings from Files.",
   "addActionStartTimer": "Start a timer",
   "addActionStartTimerHint": "Begins tracking time right away.",
   "addHabitCommentLabel": "Comment",
@@ -7988,6 +7990,9 @@
   "@mediaShowInFinderAction": {
     "description": "Context menu action that reveals a media file in macOS Finder."
   },
+  "memoAssistantAction": "Share memo with an assistant",
+  "memoAssistantInstructions": "Choose an assistant to copy this transcript and open its chat. Paste it when you’re ready. Use Share for Messages or a Shortcut.",
+  "memoAssistantLaunchFailed": "The transcript was copied. Open the assistant and paste it.",
   "modalityAudioDescription": "Audio processing capabilities",
   "modalityAudioName": "Audio",
   "modalityImageDescription": "Image processing capabilities",
@@ -8747,6 +8752,18 @@
   "projectTasksSortRecentlyUpdated": "Recently updated",
   "projectTasksSortTitle": "Title",
   "projectTimelineTitle": "Timeline",
+  "projectExchange": "Project assistant exchange",
+  "projectExchangePaste": "Paste assistant reply",
+  "projectExchangeUrl": "Relay URL",
+  "projectExchangeToken": "Owner token",
+  "projectExchangePublish": "Publish project",
+  "projectExchangeFetch": "Fetch proposals",
+  "projectExchangeStale": "The project has changed. Share a fresh copy and request a new proposal.",
+  "projectExchangeEmpty": "No pending proposals",
+  "projectExchangeUpdated": "Project updated",
+  "projectExchangePublished": "Project published",
+  "projectExchangeInvalid": "Invalid project reply",
+  "projectExchangeFailed": "Check the relay address, token and connection.",
   "projectTitleLabel": "Project Title",
   "projectTitleRequired": "Project title cannot be empty",
   "promptDefaultModelBadge": "Default",
@@ -12309,6 +12326,15 @@
   "viewMenuZoomIn": "Zoom In",
   "viewMenuZoomOut": "Zoom Out",
   "viewMenuZoomReset": "Actual Size",
+  "voiceMemoImportFailed": "Could not import the recordings.",
+  "voiceMemoImportResult": "Imported {imported} of {total} recordings.",
+  "@voiceMemoImportResult": {
+    "description": "How many selected M4A recordings the app imported into the journal.",
+    "placeholders": {
+      "imported": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
   "whatsNewBadgeNew": "NEW",
   "@whatsNewBadgeNew": {
     "description": "Badge displayed on the newest release in the What's New view."

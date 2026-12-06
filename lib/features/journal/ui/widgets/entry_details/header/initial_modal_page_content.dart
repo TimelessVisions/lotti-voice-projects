@@ -6,6 +6,7 @@ import 'package:lotti/features/design_system/components/action_modal/ds_action_m
 import 'package:lotti/features/journal/repository/clipboard_images.dart';
 import 'package:lotti/features/journal/state/entry_controller.dart';
 import 'package:lotti/features/journal/ui/widgets/entry_details/header/entry_toggle_chips.dart';
+import 'package:lotti/features/journal/ui/widgets/entry_details/header/memo_assistant_handoff.dart';
 import 'package:lotti/features/journal/ui/widgets/entry_details/header/modern_action_items.dart';
 import 'package:lotti/utils/consts.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,6 +52,9 @@ class InitialModalPageContent extends ConsumerWidget {
     final isTask = entry is Task;
     final isJournalEntry = entry is JournalEntry;
     final isAudio = entry is JournalAudio;
+    final transcript = entry is JournalAudio
+        ? latestMemoTranscript(entry.data.transcripts)
+        : null;
     final isImage = entry is JournalImage;
     final hasGeolocation = entry?.geolocation != null && !isTask;
     final hasText =
@@ -114,6 +118,8 @@ class InitialModalPageContent extends ConsumerWidget {
             entryId: entryId,
             pageIndexNotifier: pageIndexNotifier,
           ),
+
+        if (transcript != null) MemoAssistantHandoff(transcript: transcript),
 
         // Cover art generation - only for audio linked to a task
         if (isAudio && linkedFromId != null && linkedIsTask)

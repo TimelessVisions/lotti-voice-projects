@@ -12,6 +12,10 @@ sources:
     resource: ../../../lib/features/journal/state/entry_controller.dart
     title: EntryController
     last_modified: 2026-10-04
+  - id: memo-handoff
+    resource: ../../../lib/features/journal/ui/widgets/entry_details/header/memo_assistant_handoff.dart
+    title: Selected memo transcript handoff
+    last_modified: 2026-12-06
   - id: category-move
     resource: ../../../lib/logic/repositories/entry_category_move.dart
     title: EntryCategoryMove — an entry and what belongs to it, moved across a crash

@@ -49,6 +49,7 @@ class ProjectMobileDetailContent extends StatefulWidget {
     this.onTargetDateTap,
     this.onStatusTap,
     this.onEdit,
+    this.onExchange,
     this.onArchive,
     this.onDelete,
     this.onAddTask,
@@ -72,6 +73,7 @@ class ProjectMobileDetailContent extends StatefulWidget {
   final VoidCallback? onTargetDateTap;
   final VoidCallback? onStatusTap;
   final VoidCallback? onEdit;
+  final VoidCallback? onExchange;
   final VoidCallback? onArchive;
   final FutureOr<void> Function()? onDelete;
   final Future<void> Function()? onAddTask;
@@ -193,6 +195,12 @@ class _ProjectMobileDetailContentState
     final isMutating =
         widget.isSaving || _isAddingTask || _isDeleting || _isAssigningAgent;
     final menuItems = <DesignSystemContextMenuItem>[
+      if (widget.onExchange != null)
+        DesignSystemContextMenuItem(
+          label: context.messages.projectExchange,
+          icon: LottiIcons.sync,
+          onTap: isMutating ? null : widget.onExchange,
+        ),
       if (widget.onEdit != null)
         DesignSystemContextMenuItem(
           label: context.messages.projectActionEdit,

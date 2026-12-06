@@ -62,6 +62,13 @@ class AppLocalizationsRo extends AppLocalizations {
       'Deschide galeria sau selectorul de fișiere.';
 
   @override
+  String get addActionImportVoiceMemos => 'Importați notițe vocale';
+
+  @override
+  String get addActionImportVoiceMemosHint =>
+      'Alegeți înregistrări M4A din Fișiere.';
+
+  @override
   String get addActionStartTimer => 'Porniți un cronometru';
 
   @override
@@ -12105,6 +12112,17 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mediaShowInFinderAction => 'Afișați în Finder';
 
   @override
+  String get memoAssistantAction => 'Partajează nota cu un asistent';
+
+  @override
+  String get memoAssistantInstructions =>
+      'Alege un asistent pentru a copia transcrierea și a deschide conversația. Lipește textul când dorești. Folosește Partajare pentru Mesaje sau Scurtături.';
+
+  @override
+  String get memoAssistantLaunchFailed =>
+      'Transcrierea a fost copiată. Deschide asistentul și lipește textul.';
+
+  @override
   String get modalityAudioDescription => 'Capacități de procesare audio';
 
   @override
@@ -13575,6 +13593,44 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get projectTimelineTitle => 'Cronologie';
+
+  @override
+  String get projectExchange => 'Schimb de date cu asistenții';
+
+  @override
+  String get projectExchangePaste => 'Lipește răspunsul asistentului';
+
+  @override
+  String get projectExchangeUrl => 'URL releu';
+
+  @override
+  String get projectExchangeToken => 'Token proprietar';
+
+  @override
+  String get projectExchangePublish => 'Publică proiectul';
+
+  @override
+  String get projectExchangeFetch => 'Preia propuneri';
+
+  @override
+  String get projectExchangeStale =>
+      'Proiectul s-a schimbat. Partajează o copie actualizată și cere o propunere nouă.';
+
+  @override
+  String get projectExchangeEmpty => 'Nicio propunere în așteptare';
+
+  @override
+  String get projectExchangeUpdated => 'Proiect actualizat';
+
+  @override
+  String get projectExchangePublished => 'Proiect publicat';
+
+  @override
+  String get projectExchangeInvalid => 'Răspuns de proiect nevalid';
+
+  @override
+  String get projectExchangeFailed =>
+      'Verifică adresa releului, tokenul și conexiunea.';
 
   @override
   String get projectTitleLabel => 'Titlu proiect';
@@ -19322,6 +19378,15 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get viewMenuZoomReset => 'Dimensiune reală';
+
+  @override
+  String get voiceMemoImportFailed =>
+      'Înregistrările nu au putut fi importate.';
+
+  @override
+  String voiceMemoImportResult(int imported, int total) {
+    return 'Înregistrări importate: $imported din $total.';
+  }
 
   @override
   String get whatsNewBadgeNew => 'NOU';

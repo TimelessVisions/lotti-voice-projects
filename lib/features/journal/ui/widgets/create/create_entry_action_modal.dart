@@ -6,6 +6,7 @@ import 'package:lotti/features/journal/state/entry_controller.dart';
 import 'package:lotti/features/journal/state/image_paste_controller.dart';
 import 'package:lotti/features/journal/state/journal_detail_slots.dart';
 import 'package:lotti/features/journal/ui/widgets/create/create_entry_items.dart';
+import 'package:lotti/features/journal/ui/widgets/create/import_voice_memos_item.dart';
 import 'package:lotti/l10n/app_localizations_context.dart';
 import 'package:lotti/logic/image_analysis_trigger.dart';
 import 'package:lotti/utils/consts.dart';
@@ -122,6 +123,11 @@ class _CreateEntryMenuList extends ConsumerWidget {
         CreateTextItem(linkedFromId, categoryId: categoryId, host: host),
         if (hostIsTask) CreateChecklistItem(linkedFromId),
         CreateAudioItem(linkedFromId, categoryId: categoryId),
+        if (isIOS)
+          ImportVoiceMemosItem(
+            linkedFromId: linkedFromId,
+            categoryId: categoryId,
+          ),
         if (!hostIsProject)
           CreateTaskItem(linkedFromId, categoryId: categoryId),
         if (enableEvents) CreateEventItem(linkedFromId, categoryId: categoryId),

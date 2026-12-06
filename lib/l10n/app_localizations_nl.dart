@@ -61,6 +61,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get addActionImportImageHint => 'Opent je galerij of bestandskiezer.';
 
   @override
+  String get addActionImportVoiceMemos => 'Spraakmemo’s importeren';
+
+  @override
+  String get addActionImportVoiceMemosHint => 'Kies M4A-opnamen in Bestanden.';
+
+  @override
   String get addActionStartTimer => 'Timer starten';
 
   @override
@@ -11898,6 +11904,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mediaShowInFinderAction => 'Toon in zoeker';
 
   @override
+  String get memoAssistantAction => 'Memo delen met een assistent';
+
+  @override
+  String get memoAssistantInstructions =>
+      'Kies een assistent om de tekst te kopiëren en de chat te openen. Plak de tekst wanneer je wilt. Gebruik Deel voor Berichten of een opdracht.';
+
+  @override
+  String get memoAssistantLaunchFailed =>
+      'De tekst is gekopieerd. Open de assistent en plak de tekst.';
+
+  @override
   String get modalityAudioDescription => 'Audiobewerkingsmogelijkheden';
 
   @override
@@ -13352,6 +13369,44 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get projectTimelineTitle => 'Tijdlijn';
+
+  @override
+  String get projectExchange => 'Projectuitwisseling met assistenten';
+
+  @override
+  String get projectExchangePaste => 'Antwoord van assistent plakken';
+
+  @override
+  String get projectExchangeUrl => 'Relay-URL';
+
+  @override
+  String get projectExchangeToken => 'Eigenaarstoken';
+
+  @override
+  String get projectExchangePublish => 'Project publiceren';
+
+  @override
+  String get projectExchangeFetch => 'Voorstellen ophalen';
+
+  @override
+  String get projectExchangeStale =>
+      'Het project is gewijzigd. Deel een actuele kopie en vraag om een nieuw voorstel.';
+
+  @override
+  String get projectExchangeEmpty => 'Geen openstaande voorstellen';
+
+  @override
+  String get projectExchangeUpdated => 'Project bijgewerkt';
+
+  @override
+  String get projectExchangePublished => 'Project gepubliceerd';
+
+  @override
+  String get projectExchangeInvalid => 'Ongeldig projectantwoord';
+
+  @override
+  String get projectExchangeFailed =>
+      'Controleer het relayadres, het token en de verbinding.';
 
   @override
   String get projectTitleLabel => 'Projecttitel';
@@ -19014,6 +19069,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get viewMenuZoomReset => 'Werkelijke grootte';
+
+  @override
+  String get voiceMemoImportFailed =>
+      'De opnamen konden niet worden geïmporteerd.';
+
+  @override
+  String voiceMemoImportResult(int imported, int total) {
+    return '$imported van $total opnamen geïmporteerd.';
+  }
 
   @override
   String get whatsNewBadgeNew => 'NIEUW';

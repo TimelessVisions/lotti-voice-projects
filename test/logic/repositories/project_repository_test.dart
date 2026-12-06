@@ -873,6 +873,24 @@ void main() {
   });
 
   group('updateProject', () {
+    test('rejects a stale assistant baseline before writing', () async {
+      final changed = projectEntry.copyWith(
+        data: projectEntry.data.copyWith(title: 'Assistant suggestion'),
+      );
+      var checked = false;
+      final result = await repository.updateProject(
+        changed,
+        matchesBaseline: (current) async {
+          checked = true;
+          expect(current, projectEntry);
+          return false;
+        },
+      );
+      expect(checked, isTrue);
+      expect(result, isFalse);
+      verifyNever(() => mockPersistence.updateMetadata(any()));
+      verifyNever(() => mockNotifications.notify(any()));
+    });
     test('rejects a late failure that lost a metadata-only edit', () async {
       final changed = projectEntry.copyWith(
         meta: projectMeta.copyWith(starred: true),

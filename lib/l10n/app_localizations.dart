@@ -213,6 +213,18 @@ abstract class AppLocalizations {
   /// **'Opens your gallery or file picker.'**
   String get addActionImportImageHint;
 
+  /// No description provided for @addActionImportVoiceMemos.
+  ///
+  /// In en, this message translates to:
+  /// **'Import voice memos'**
+  String get addActionImportVoiceMemos;
+
+  /// No description provided for @addActionImportVoiceMemosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose M4A recordings from Files.'**
+  String get addActionImportVoiceMemosHint;
+
   /// No description provided for @addActionStartTimer.
   ///
   /// In en, this message translates to:
@@ -19921,6 +19933,24 @@ abstract class AppLocalizations {
   /// **'Show in Finder'**
   String get mediaShowInFinderAction;
 
+  /// No description provided for @memoAssistantAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share memo with an assistant'**
+  String get memoAssistantAction;
+
+  /// No description provided for @memoAssistantInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an assistant to copy this transcript and open its chat. Paste it when you’re ready. Use Share for Messages or a Shortcut.'**
+  String get memoAssistantInstructions;
+
+  /// No description provided for @memoAssistantLaunchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The transcript was copied. Open the assistant and paste it.'**
+  String get memoAssistantLaunchFailed;
+
   /// No description provided for @modalityAudioDescription.
   ///
   /// In en, this message translates to:
@@ -22278,6 +22308,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Timeline'**
   String get projectTimelineTitle;
+
+  /// No description provided for @projectExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Project assistant exchange'**
+  String get projectExchange;
+
+  /// No description provided for @projectExchangePaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste assistant reply'**
+  String get projectExchangePaste;
+
+  /// No description provided for @projectExchangeUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Relay URL'**
+  String get projectExchangeUrl;
+
+  /// No description provided for @projectExchangeToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner token'**
+  String get projectExchangeToken;
+
+  /// No description provided for @projectExchangePublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish project'**
+  String get projectExchangePublish;
+
+  /// No description provided for @projectExchangeFetch.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch proposals'**
+  String get projectExchangeFetch;
+
+  /// No description provided for @projectExchangeStale.
+  ///
+  /// In en, this message translates to:
+  /// **'The project has changed. Share a fresh copy and request a new proposal.'**
+  String get projectExchangeStale;
+
+  /// No description provided for @projectExchangeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending proposals'**
+  String get projectExchangeEmpty;
+
+  /// No description provided for @projectExchangeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Project updated'**
+  String get projectExchangeUpdated;
+
+  /// No description provided for @projectExchangePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Project published'**
+  String get projectExchangePublished;
+
+  /// No description provided for @projectExchangeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid project reply'**
+  String get projectExchangeInvalid;
+
+  /// No description provided for @projectExchangeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the relay address, token and connection.'**
+  String get projectExchangeFailed;
 
   /// No description provided for @projectTitleLabel.
   ///
@@ -31450,6 +31552,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Actual Size'**
   String get viewMenuZoomReset;
+
+  /// No description provided for @voiceMemoImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import the recordings.'**
+  String get voiceMemoImportFailed;
+
+  /// How many selected M4A recordings the app imported into the journal.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {imported} of {total} recordings.'**
+  String voiceMemoImportResult(int imported, int total);
 
   /// Badge displayed on the newest release in the What's New view.
   ///

@@ -1,0 +1,96 @@
+name: iPhone personal build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-personal-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Select the iPhone toolchain
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+        with:
+          toolchain: stable
+          targets: aarch64-apple-ios
+
+      - uses: kuhnroyal/flutter-fvm-config-action@4155f8ca4c30a4f2f50df69caa0e4259f6cd1142 # v2
+        id: fvm
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.FLUTTER_VERSION }}
+          channel: ${{ steps.fvm.outputs.FLUTTER_CHANNEL }}
+          cache: true
+
+      - name: Prepare the personal build identity
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import plistlib
+
+          project = Path('ios/Runner.xcodeproj/project.pbxproj')
+          settings = project.read_text()
+          release_id = 'PRODUCT_BUNDLE_IDENTIFIER = com.matthiasn.lotti;'
+          assert release_id in settings, 'Expected upstream release bundle identifier'
+          project.write_text(settings.replace(release_id, 'PRODUCT_BUNDLE_IDENTIFIER = org.lottivoiceprojects.iphone;'))
+          info = Path('ios/Runner/Info.plist')
+          data = plistlib.loads(info.read_bytes())
+          data['CFBundleDisplayName'] = 'Lotti Memos'
+          info.write_bytes(plistlib.dumps(data, sort_keys=False))
+
+          # The free personal team used for signing on Windows cannot enable APNs.
+          for path in Path('ios/Runner').glob('*.entitlements'):
+              data = plistlib.loads(path.read_bytes())
+              data.pop('aps-environment', None)
+              path.write_bytes(plistlib.dumps(data, sort_keys=False))
+          PY
+
+      - name: Build the release app for a physical iPhone
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build ios --release --no-codesign
+
+      - name: Package the unsigned IPA
+        run: |
+          set -euo pipefail
+          apps=(build/ios/iphoneos/*.app)
+          [[ ${#apps[@]} -eq 1 && -d "${apps[0]}" ]]
+          app="${apps[0]}"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms' "$app/Info.plist" | grep -F iPhoneOS
+          exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")
+          lipo -verify_arch arm64 "$app/$exe"
+          stage=$(mktemp -d)
+          mkdir "$stage/Payload"
+          ditto "$app" "$stage/Payload/$(basename "$app")"
+          cd "$stage"
+          /usr/bin/zip -qry --symlinks "$GITHUB_WORKSPACE/Lotti-Memos-unsigned.ipa" Payload
+          unzip -tq "$GITHUB_WORKSPACE/Lotti-Memos-unsigned.ipa"
+          cd "$GITHUB_WORKSPACE"
+          shasum -a 256 Lotti-Memos-unsigned.ipa > Lotti-Memos-unsigned.ipa.sha256
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Lotti-Memos-iPhone
+          path: |
+            Lotti-Memos-unsigned.ipa
+            Lotti-Memos-unsigned.ipa.sha256
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

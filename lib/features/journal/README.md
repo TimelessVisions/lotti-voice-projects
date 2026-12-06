@@ -11,6 +11,9 @@ responses and ratings are all journal entries with different shapes.
 
 - **Keeps one place for everything recorded.** Text notes, voice memos, photos,
   screenshots, measurements — all in one chronological logbook.
+- **Hands a memo to an assistant.** Open a transcribed memo’s menu to preview
+  its text, copy it into an assistant, or share it through the system share sheet.
+  [iPhone assistant setup and project review](../../../services/project-relay/README.md)
 - **Reads and writes comfortably on any screen.** On a wide window the logbook
   sits beside the entry being read; on a phone it opens as its own page. The
   desktop view opens on the newest entry so there is something to read

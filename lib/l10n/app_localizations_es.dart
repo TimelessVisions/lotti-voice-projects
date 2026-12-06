@@ -62,6 +62,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Abre tu galería o el selector de archivos.';
 
   @override
+  String get addActionImportVoiceMemos => 'Importar notas de voz';
+
+  @override
+  String get addActionImportVoiceMemosHint =>
+      'Elige grabaciones M4A en Archivos.';
+
+  @override
   String get addActionStartTimer => 'Iniciar un temporizador';
 
   @override
@@ -12027,6 +12034,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mediaShowInFinderAction => 'Mostrar en Finder';
 
   @override
+  String get memoAssistantAction => 'Compartir nota con un asistente';
+
+  @override
+  String get memoAssistantInstructions =>
+      'Elige un asistente para copiar la transcripción y abrir su chat. Pégala cuando quieras. Usa Compartir para Mensajes o Atajos.';
+
+  @override
+  String get memoAssistantLaunchFailed =>
+      'Se ha copiado la transcripción. Abre el asistente y pégala.';
+
+  @override
   String get modalityAudioDescription =>
       'Capacidades de procesamiento de audio';
 
@@ -13505,6 +13523,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectTimelineTitle => 'Cronología';
+
+  @override
+  String get projectExchange => 'Intercambio con asistentes';
+
+  @override
+  String get projectExchangePaste => 'Pegar respuesta del asistente';
+
+  @override
+  String get projectExchangeUrl => 'URL del servidor de enlace';
+
+  @override
+  String get projectExchangeToken => 'Token del propietario';
+
+  @override
+  String get projectExchangePublish => 'Publicar proyecto';
+
+  @override
+  String get projectExchangeFetch => 'Obtener propuestas';
+
+  @override
+  String get projectExchangeStale =>
+      'El proyecto cambió. Comparte una copia actual y solicita otra propuesta.';
+
+  @override
+  String get projectExchangeEmpty => 'Sin propuestas pendientes';
+
+  @override
+  String get projectExchangeUpdated => 'Proyecto actualizado';
+
+  @override
+  String get projectExchangePublished => 'Proyecto publicado';
+
+  @override
+  String get projectExchangeInvalid => 'Respuesta de proyecto no válida';
+
+  @override
+  String get projectExchangeFailed =>
+      'Comprueba la dirección, el token y la conexión.';
 
   @override
   String get projectTitleLabel => 'Título del proyecto';
@@ -19192,6 +19248,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get viewMenuZoomReset => 'Tamaño real';
+
+  @override
+  String get voiceMemoImportFailed =>
+      'No se pudieron importar las grabaciones.';
+
+  @override
+  String voiceMemoImportResult(int imported, int total) {
+    return 'Grabaciones importadas: $imported de $total.';
+  }
 
   @override
   String get whatsNewBadgeNew => 'NUEVO';

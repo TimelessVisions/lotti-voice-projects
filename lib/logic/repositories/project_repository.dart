@@ -311,8 +311,9 @@ class ProjectRepository {
   /// negative result is verified against the stored project before this method
   /// reports failure.
   Future<bool> updateProject(
-    ProjectEntry project,
-  ) => _mutationCoordinator.run(project.id, () async {
+    ProjectEntry project, {
+    Future<bool> Function(ProjectEntry persisted)? matchesBaseline,
+  }) => _mutationCoordinator.run(project.id, () async {
     ProjectEntry? updated;
     final committed = await _journalDb.transaction<bool>(() async {
       final persistedRow = await _journalDb.entityById(project.id);
@@ -320,6 +321,9 @@ class ProjectRepository {
           ? null
           : fromDbEntity(persistedRow);
       if (persisted is! ProjectEntry) return false;
+      if (matchesBaseline != null && !await matchesBaseline(persisted)) {
+        return false;
+      }
       if (persisted.meta.categoryId != project.meta.categoryId) {
         if ((await _journalDb.getTaskIdsForProjects({project.id})).isNotEmpty) {
           return false;

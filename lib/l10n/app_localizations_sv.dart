@@ -62,6 +62,12 @@ class AppLocalizationsSv extends AppLocalizations {
       'Öppnar ditt galleri eller filväljaren.';
 
   @override
+  String get addActionImportVoiceMemos => 'Importera röstmemon';
+
+  @override
+  String get addActionImportVoiceMemosHint => 'Välj M4A-inspelningar i Filer.';
+
+  @override
   String get addActionStartTimer => 'Starta en timer';
 
   @override
@@ -11889,6 +11895,17 @@ class AppLocalizationsSv extends AppLocalizations {
   String get mediaShowInFinderAction => 'Visa i Finder';
 
   @override
+  String get memoAssistantAction => 'Dela memot med en assistent';
+
+  @override
+  String get memoAssistantInstructions =>
+      'Välj en assistent för att kopiera texten och öppna chatten. Klistra in när du vill. Använd Dela för Meddelanden eller Genvägar.';
+
+  @override
+  String get memoAssistantLaunchFailed =>
+      'Texten har kopierats. Öppna assistenten och klistra in den.';
+
+  @override
   String get modalityAudioDescription => 'Ljudbearbetningsmöjligheter';
 
   @override
@@ -13346,6 +13363,44 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get projectTimelineTitle => 'Tidslinje';
+
+  @override
+  String get projectExchange => 'Projektutbyte med assistenter';
+
+  @override
+  String get projectExchangePaste => 'Klistra in assistentens svar';
+
+  @override
+  String get projectExchangeUrl => 'Relä-URL';
+
+  @override
+  String get projectExchangeToken => 'Ägartoken';
+
+  @override
+  String get projectExchangePublish => 'Publicera projekt';
+
+  @override
+  String get projectExchangeFetch => 'Hämta förslag';
+
+  @override
+  String get projectExchangeStale =>
+      'Projektet har ändrats. Dela en aktuell kopia och be om ett nytt förslag.';
+
+  @override
+  String get projectExchangeEmpty => 'Inga väntande förslag';
+
+  @override
+  String get projectExchangeUpdated => 'Projektet uppdaterat';
+
+  @override
+  String get projectExchangePublished => 'Projektet publicerat';
+
+  @override
+  String get projectExchangeInvalid => 'Ogiltigt projektsvar';
+
+  @override
+  String get projectExchangeFailed =>
+      'Kontrollera reläadress, token och anslutning.';
 
   @override
   String get projectTitleLabel => 'Projekttitel';
@@ -18985,6 +19040,15 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get viewMenuZoomReset => 'Faktisk storlek';
+
+  @override
+  String get voiceMemoImportFailed =>
+      'Det gick inte att importera inspelningarna.';
+
+  @override
+  String voiceMemoImportResult(int imported, int total) {
+    return 'Importerade $imported av $total inspelningar.';
+  }
 
   @override
   String get whatsNewBadgeNew => 'NYTT';
