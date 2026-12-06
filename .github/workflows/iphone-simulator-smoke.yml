@@ -19,19 +19,43 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Select Xcode and boot an iPhone
+      - name: Select Xcode
         run: |
           set -euo pipefail
           sudo xcode-select -s /Applications/Xcode_27.2.app
           xcodebuild -version
+
+      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+        with:
+          toolchain: stable
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
+
+      - uses: kuhnroyal/flutter-fvm-config-action@4155f8ca4c30a4f2f50df69caa0e4259f6cd1142 # v2
+        id: fvm
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.FLUTTER_VERSION }}
+          channel: ${{ steps.fvm.outputs.FLUTTER_CHANNEL }}
+          cache: true
+
+      - name: Build the iPhone simulator application
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build ios --no-pub --simulator --debug --target=integration_test/iphone_project_exchange_smoke_test.dart
+
+      - name: Boot an iPhone
+        run: |
+          set -euo pipefail
           select_phone() {
             xcrun simctl list devices available -j | python3 -c '
           import json, sys, re
           devices = json.load(sys.stdin)["devices"]
-          phones = [(tuple(map(int, re.findall(r"\d+", runtime.split(".")[-1]))), d["name"], d["udid"])
+          phones = [(bool(re.fullmatch(r"iPhone \d+ Pro", d["name"])),
+                     tuple(map(int, re.findall(r"\d+", runtime.split(".")[-1]))), d["name"], d["udid"])
                     for runtime, listing in devices.items() if ".iOS-" in runtime
                     for d in listing if d["name"].startswith("iPhone")]
-          if phones: print(max(phones)[2])'
+          if phones: print(max(phones)[-1])'
           }
           udid=$(select_phone)
           if [[ -z "$udid" ]]; then
@@ -55,29 +79,10 @@ jobs:
           xcrun simctl bootstatus "$udid" -b
           echo "SMOKE_SIMULATOR=$udid" >> "$GITHUB_ENV"
 
-      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
-        with:
-          toolchain: stable
-          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
-
-      - uses: kuhnroyal/flutter-fvm-config-action@4155f8ca4c30a4f2f50df69caa0e4259f6cd1142 # v2
-        id: fvm
-
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
-        with:
-          flutter-version: ${{ steps.fvm.outputs.FLUTTER_VERSION }}
-          channel: ${{ steps.fvm.outputs.FLUTTER_CHANNEL }}
-          cache: true
-
       - name: Open a project and apply an assistant reply on the simulator
         env:
           LOTTI_SCREENSHOT_DIR: ${{ github.workspace }}/build/iphone-smoke
-        run: |
-          set -euo pipefail
-          flutter pub get --enforce-lockfile
-          flutter drive --no-pub -d "$SMOKE_SIMULATOR" \
-            --driver=test_driver/manual_screenshots_driver.dart \
-            --target=integration_test/iphone_project_exchange_smoke_test.dart
+        run: python3 tool/iphone_simulator_smoke.py
 
       - name: Save the native review screen
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -85,4 +90,13 @@ jobs:
           name: iphone-simulator-review
           path: build/iphone-smoke/iphone-project-exchange-review.png
           if-no-files-found: error
+          retention-days: 7
+
+      - name: Save failed drive logs and the simulator screen
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: iphone-simulator-diagnostics
+          path: build/iphone-smoke/
+          if-no-files-found: ignore
           retention-days: 7

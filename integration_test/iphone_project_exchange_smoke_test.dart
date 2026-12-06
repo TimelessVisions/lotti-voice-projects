@@ -8,6 +8,7 @@ import 'package:lotti/beamer/beamer_app.dart';
 import 'package:lotti/classes/journal_entities.dart';
 import 'package:lotti/database/conversions.dart';
 import 'package:lotti/features/design_system/components/context_menus/design_system_context_menu_button.dart';
+import 'package:lotti/features/projects/ui/pages/project_details_page.dart';
 import 'package:lotti/features/projects/ui/pages/project_exchange_page.dart';
 import 'package:lotti/utils/consts.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,11 +42,24 @@ void main() {
           ),
         ),
       );
-      harness.navService.beamToNamed('/projects/$id');
-      final menu = find.byType(DesignSystemContextMenuButton).hitTestable();
+      harness.navService.beamToNamedWhenReady('/projects/$id');
+      final details = find.byType(ProjectDetailsPage);
+      await _waitFor(tester, details);
+      final menu = find
+          .descendant(
+            of: details,
+            matching: find.byWidgetPredicate(
+              (widget) =>
+                  widget is DesignSystemContextMenuButton &&
+                  widget.items.any(
+                    (item) => item.label == 'Project assistant exchange',
+                  ),
+            ),
+          )
+          .hitTestable();
       await _waitFor(tester, menu);
-      await tester.tap(menu.first);
-      final exchange = find.text('Project assistant exchange').hitTestable();
+      await tester.tap(menu);
+      final exchange = find.text('Project assistant exchange');
       await _waitFor(tester, exchange);
       await tester.tap(exchange.first);
 
@@ -102,6 +116,9 @@ void main() {
 Future<void> _waitFor(WidgetTester tester, Finder finder) async {
   for (var frame = 0; frame < 150 && finder.evaluate().isEmpty; frame++) {
     await tester.pump(const Duration(milliseconds: 100));
+  }
+  if (finder.evaluate().isEmpty) {
+    debugDumpApp();
   }
   expect(
     finder,
